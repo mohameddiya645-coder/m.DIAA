@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Mohamed Diaa Cinema - منصة مشاهدة فائقة للأفلام والمسلسلات مع ترجمة مدرسية احترافية عبر أفضل 12 سيرفراً تعمل بكفاءة">
+    <title>Mohamed Diaa Cinema | 12 سيرفراً تعمل جميعها</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-primary: #0a0c10;
+            --bg-secondary: #11141c;
+            --bg-card: #1a1e2a;
+            --accent-red: #e50914;
+            --accent-gold: #f5c518;
+            --text-primary: #ffffff;
+            --text-secondary: #b3b3b3;
+            --border-glass: rgba(255,255,255,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        body { background: var(--bg-primary); color: var(--text-primary); font-family: 'Cairo', sans-serif; padding-top: 80px; overflow-x: hidden; }
+        nav {
+            position: fixed; top: 0; right: 0; left: 0; background: rgba(10, 12, 16, 0.96); backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-glass); z-index: 1000; padding: 0 5%; height: 75px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .logo { font-size: 28px; font-weight: 800; text-decoration: none; background: linear-gradient(135deg, var(--accent-red), #ff4d4d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .logo span { color: var(--text-primary); background: none; }
+        .nav-links { display: flex; gap: 20px; }
+        .nav-item { position: relative; }
+        .nav-link {
+            color: var(--text-secondary); text-decoration: none; font-weight: 700; padding: 8px 18px;
+            border-radius: 40px; transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            display: flex; align-items: center; gap: 8px; font-size: 16px; letter-spacing: 0.3px;
+        }
+        .nav-link i { color: var(--accent-red); transition: transform 0.3s ease; }
+        .nav-link:hover { color: var(--text-primary); background: rgba(229, 9, 20, 0.2); transform: translateY(-2px) scale(1.02); }
+        .nav-link:hover i { transform: scale(1.1); }
+        .dropdown-menu {
+            position: absolute; top: 58px; right: 0; background: rgba(17, 20, 28, 0.98); backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass); border-radius: 24px; padding: 14px 12px; min-width: 260px;
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+            opacity: 0; visibility: hidden; transform: translateY(-18px) scale(0.96);
+            transition: opacity 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.2), transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.2), visibility 0.4s;
+            pointer-events: none; box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5); z-index: 1001;
+        }
+        .nav-item:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0) scale(1); pointer-events: auto; }
+        .dropdown-menu a {
+            color: var(--text-secondary); text-decoration: none; padding: 10px 8px; border-radius: 18px;
+            font-size: 14px; text-align: center; background: rgba(255,255,255,0.03); transition: all 0.25s;
+            font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; backdrop-filter: blur(4px);
+        }
+        .dropdown-menu a i { font-size: 13px; color: var(--accent-gold); }
+        .dropdown-menu a:hover { background: var(--accent-red); color: white; transform: translateY(-2px); }
+        .search-wrapper { position: relative; }
+        .search-icon { cursor: pointer; font-size: 20px; color: var(--text-secondary); transition: 0.2s; }
+        .search-icon:hover { color: var(--accent-red); transform: scale(1.05); }
+        .search-input {
+            position: absolute; left: 0; top: 50%; transform: translateY(-50%) scaleX(0); transform-origin: right;
+            width: 220px; background: rgba(0,0,0,0.9); border: 1px solid var(--accent-red); border-radius: 40px;
+            padding: 10px 20px; color: white; transition: transform 0.25s ease; opacity: 0; pointer-events: none;
+            font-family: 'Cairo', sans-serif;
+        }
+        .search-input.active { transform: translateY(-50%) scaleX(1); opacity: 1; pointer-events: auto; }
+        .hero-slider { margin-bottom: 40px; border-radius: 28px; overflow: hidden; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.5); }
+        .swiper { width: 100%; height: 480px; border-radius: 28px; }
+        .swiper-slide { position: relative; background: #000; border-radius: 28px; overflow: hidden; }
+        .slide-bg { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .swiper-slide:hover .slide-bg { transform: scale(1.03); }
+        .slide-content {
+            position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            padding: 40px 30px 30px; color: white; text-align: right;
+        }
+        .slide-title { font-size: 32px; font-weight: 800; margin-bottom: 8px; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .slide-info { display: flex; gap: 15px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+        .slide-rating { background: var(--accent-gold); color: black; padding: 4px 10px; border-radius: 30px; font-weight: bold; font-size: 13px; }
+        .slide-type { background: rgba(229,9,20,0.8); padding: 4px 14px; border-radius: 30px; font-size: 13px; }
+        .slide-desc { max-width: 60%; margin-top: 12px; font-size: 14px; opacity: 0.9; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .slide-btn { margin-top: 15px; background: var(--accent-red); border: none; padding: 10px 24px; border-radius: 40px; color: white; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; transition: 0.2s; font-family: 'Cairo', sans-serif; }
+        .slide-btn:hover { background: #ff2a2a; transform: translateY(-2px); }
+        .swiper-button-next, .swiper-button-prev { color: var(--accent-red); background: rgba(0,0,0,0.5); width: 45px; height: 45px; border-radius: 50%; backdrop-filter: blur(4px); }
+        .pagination-container { display: flex; justify-content: center; gap: 12px; margin-top: 45px; flex-wrap: wrap; }
+        .page-btn { background: rgba(255,255,255,0.05); border: 1px solid var(--border-glass); color: var(--text-secondary); padding: 8px 16px; border-radius: 40px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .page-btn.active { background: var(--accent-red); color: white; }
+        .page-btn:hover:not(.active) { background: rgba(229,9,20,0.2); color: white; transform: translateY(-2px); }
+        .page-info { background: #1a1e2a; padding: 6px 14px; border-radius: 30px; font-size: 14px; }
+        .container { padding: 20px 5%; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-right: 4px solid var(--accent-red); padding-right: 16px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 28px; }
+        .card { background: var(--bg-card); border-radius: 20px; overflow: hidden; cursor: pointer; transition: var(--transition); position: relative; }
+        .card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 30px -12px rgba(0,0,0,0.5); }
+        .card img { width: 100%; height: 290px; object-fit: cover; transition: var(--transition); }
+        .card:hover img { filter: brightness(0.6); transform: scale(1.05); }
+        .card-info { padding: 15px; text-align: center; }
+        .rating-badge { position: absolute; top: 12px; left: 12px; background: var(--accent-gold); color: #000; padding: 4px 10px; border-radius: 30px; font-weight: bold; font-size: 12px; z-index: 2; }
+        .watch-container { display: none; max-width: 1400px; margin: 0 auto; padding: 20px; }
+        .player-section { background: #000; border-radius: 28px; overflow: hidden; border: 1px solid rgba(229,9,20,0.4); }
+        .player-wrapper { aspect-ratio: 16/9; width: 100%; position: relative; }
+        .player-wrapper iframe { width: 100%; height: 100%; border: none; }
+        .servers-tabs { display: flex; gap: 12px; margin: 20px 0; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+        .servers-buttons { display: flex; gap: 10px; flex-wrap: wrap; max-height: 120px; overflow-y: auto; padding: 5px; }
+        .server-btn { background: rgba(255,255,255,0.06); border: 1px solid var(--border-glass); border-radius: 30px; padding: 6px 14px; color: var(--text-secondary); font-weight: 600; font-size: 12px; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+        .server-btn i { color: var(--accent-red); font-size: 12px; }
+        .server-btn.active-server { background: var(--accent-red); border-color: var(--accent-red); color: white; }
+        .server-btn.active-server i { color: white; }
+        .server-btn:hover:not(.active-server) { background: rgba(229,9,20,0.2); color: white; transform: translateY(-1px); }
+        .subtitles-control { position: relative; }
+        .cc-btn { background: rgba(0,0,0,0.75); border: 1px solid var(--border-glass); border-radius: 40px; padding: 6px 18px; color: white; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 13px; transition: 0.2s; font-family: 'Cairo', sans-serif; }
+        .cc-btn:hover { background: var(--accent-red); border-color: var(--accent-red); transform: scale(1.02);}
+        .cc-btn i { color: var(--accent-gold); }
+        .subtitles-panel {
+            position: absolute; bottom: 55px; left: 0; background: rgba(16, 18, 24, 0.98); backdrop-filter: blur(20px);
+            border: 1px solid rgba(229,9,20,0.5); border-radius: 24px; padding: 20px; min-width: 300px;
+            display: none; flex-direction: column; gap: 16px; z-index: 200;
+        }
+        .subtitles-panel.open { display: flex; }
+        .panel-title { font-size: 18px; font-weight: 800; color: var(--accent-red); border-right: 3px solid var(--accent-gold); padding-right: 12px; }
+        .subtitle-item { display: flex; justify-content: space-between; background: rgba(255,255,255,0.03); padding: 12px 16px; border-radius: 50px; cursor: pointer; transition: 0.2s; }
+        .subtitle-item:hover { background: rgba(229,9,20,0.3); transform: translateX(-3px); }
+        .subtitle-item.active-sub { background: var(--accent-red); color: white; }
+        .upload-srt { margin-top: 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .upload-srt label { background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 30px; cursor: pointer; font-size: 12px; transition: 0.2s; }
+        .upload-srt label:hover { background: var(--accent-red); }
+        .toast { position: fixed; bottom: 30px; right: 30px; background: rgba(0,0,0,0.9); color: white; padding: 12px 24px; border-radius: 50px; border-right: 4px solid var(--accent-red); z-index: 1200; animation: slideIn 0.3s ease; max-width: calc(100vw - 60px); word-break: break-word; }
+        @keyframes slideIn { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        .mobile-menu-toggle { display: none; font-size: 26px; cursor: pointer; transition: 0.2s; }
+        .mobile-menu-toggle:hover { color: var(--accent-red); transform: scale(1.05);}
+        .mobile-sidebar { position: fixed; top: 0; right: -280px; width: 280px; height: 100%; background: var(--bg-secondary); backdrop-filter: blur(20px); z-index: 1100; padding: 80px 20px 30px; transition: right 0.3s ease; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; }
+        .mobile-sidebar.open { right: 0; }
+        .mobile-sidebar a { color: var(--text-secondary); text-decoration: none; font-weight: 700; padding: 10px 16px; border-radius: 12px; display: flex; align-items: center; gap: 10px; transition: 0.2s; }
+        .mobile-sidebar a:hover { color: white; background: rgba(229,9,20,0.2); }
+        .mobile-sidebar hr { border-color: var(--border-glass); }
+        .overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); z-index: 1050; display: none; }
+        .overlay.active { display: block; }
+        .episode-item { background: #1e1e2a; padding: 10px; border-radius: 16px; text-align: center; cursor: pointer; transition: 0.2s; }
+        .episode-item:hover { background: var(--accent-red); transform: translateY(-3px);}
+        .episode-highlight { border: 2px solid var(--accent-red); background: rgba(229,9,20,0.3); }
+        .season-btn { background: #1e1e2a; border: none; padding: 8px 16px; border-radius: 40px; color: white; cursor: pointer; margin-left: 10px; transition: 0.2s; font-family: 'Cairo', sans-serif; }
+        .season-btn:hover, .season-active { background: var(--accent-red); transform: translateY(-2px);}
+
+        /* أزرار الكارد الإضافية */
+        .card-actions {
+            position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; gap: 6px; z-index: 3;
+            opacity: 0; transition: opacity 0.25s;
+        }
+        .card:hover .card-actions { opacity: 1; }
+        .card-action-btn {
+            width: 34px; height: 34px; border-radius: 50%; border: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; font-size: 14px;
+            transition: all 0.2s; backdrop-filter: blur(8px);
+        }
+        .btn-watchlater { background: rgba(0,0,0,0.75); color: #aaa; }
+        .btn-watchlater.active { background: rgba(245,197,24,0.9); color: #000; }
+        .btn-watchlater:hover { background: rgba(245,197,24,0.85); color: #000; transform: scale(1.1); }
+        .btn-favorite { background: rgba(0,0,0,0.75); color: #aaa; }
+        .btn-favorite.active { background: rgba(229,9,20,0.9); color: white; }
+        .btn-favorite:hover { background: rgba(229,9,20,0.85); color: white; transform: scale(1.1); }
+
+        /* نجوم التقييم في الكارد */
+        .card-stars { display: flex; justify-content: center; gap: 3px; margin-top: 6px; }
+        .card-stars .star { font-size: 14px; color: #444; cursor: pointer; transition: color 0.15s, transform 0.15s; }
+        .card-stars .star.lit { color: var(--accent-gold); }
+        .card-stars .star:hover { transform: scale(1.2); color: var(--accent-gold); }
+
+        /* نافذة الإعلان الترويجي */
+        .trailer-modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 2000;
+            display: none; align-items: center; justify-content: center; padding: 20px;
+        }
+        .trailer-modal-overlay.open { display: flex; animation: fadeModalIn 0.3s ease; }
+        @keyframes fadeModalIn { from { opacity:0; } to { opacity:1; } }
+        .trailer-modal {
+            background: var(--bg-secondary); border-radius: 28px; width: 100%; max-width: 900px;
+            border: 1px solid rgba(229,9,20,0.4); overflow: hidden; position: relative;
+        }
+        .trailer-modal-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 18px 24px; background: rgba(0,0,0,0.5); border-bottom: 1px solid var(--border-glass);
+        }
+        .trailer-modal-title { font-weight: 800; font-size: 18px; }
+        .trailer-modal-close {
+            width: 36px; height: 36px; border-radius: 50%; background: rgba(229,9,20,0.8);
+            border: none; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: 0.2s;
+        }
+        .trailer-modal-close:hover { background: var(--accent-red); transform: scale(1.1); }
+        .trailer-video-wrapper { aspect-ratio: 16/9; width: 100%; background: #000; }
+        .trailer-video-wrapper iframe { width: 100%; height: 100%; border: none; }
+        .trailer-no-video { padding: 60px; text-align: center; color: var(--text-secondary); font-size: 16px; }
+
+        /* زر الإعلان الترويجي في صفحة المشاهدة */
+        .trailer-watch-btn {
+            background: rgba(255,255,255,0.07); border: 1px solid rgba(245,197,24,0.4);
+            border-radius: 40px; padding: 8px 20px; color: var(--accent-gold);
+            font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+            font-size: 14px; transition: 0.2s; font-family: 'Cairo', sans-serif;
+        }
+        .trailer-watch-btn:hover { background: rgba(245,197,24,0.15); transform: translateY(-2px); }
+
+        /* قسم الاقتراحات */
+        .suggestions-section { margin-top: 30px; }
+        .suggestions-section .section-header { border-right: 4px solid var(--accent-gold); }
+        .suggestions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 18px; }
+        .suggestion-card {
+            background: var(--bg-card); border-radius: 16px; overflow: hidden; cursor: pointer;
+            transition: var(--transition); position: relative;
+        }
+        .suggestion-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 16px 24px -10px rgba(0,0,0,0.5); }
+        .suggestion-card img { width: 100%; height: 230px; object-fit: cover; transition: var(--transition); }
+        .suggestion-card:hover img { filter: brightness(0.65); transform: scale(1.04); }
+        .suggestion-card .s-info { padding: 10px; text-align: center; font-size: 13px; font-weight: 600; }
+        .suggestion-card .s-rating { position: absolute; top: 8px; left: 8px; background: var(--accent-gold); color: #000; padding: 3px 8px; border-radius: 20px; font-weight: bold; font-size: 11px; z-index: 2; }
+
+        /* قوائمي */
+        .my-lists-page { display: none; max-width: 1400px; margin: 0 auto; padding: 20px 5%; }
+        .my-lists-tabs { display: flex; gap: 14px; margin-bottom: 30px; }
+        .my-list-tab {
+            background: rgba(255,255,255,0.05); border: 1px solid var(--border-glass);
+            border-radius: 40px; padding: 10px 22px; cursor: pointer; font-weight: 700; font-size: 15px;
+            transition: 0.2s; color: var(--text-secondary); font-family: 'Cairo', sans-serif;
+        }
+        .my-list-tab.active { background: var(--accent-red); color: white; border-color: var(--accent-red); }
+        .my-list-tab:hover:not(.active) { background: rgba(229,9,20,0.15); color: white; }
+        .empty-list { text-align: center; padding: 60px 20px; color: var(--text-secondary); font-size: 16px; }
+        .empty-list i { font-size: 48px; margin-bottom: 16px; display: block; opacity: 0.3; }
+
+        /* أزرار القوائم في الناف */
+        .nav-icon-btn {
+            background: rgba(255,255,255,0.06); border: 1px solid var(--border-glass);
+            border-radius: 40px; padding: 8px 16px; color: var(--text-secondary); cursor: pointer;
+            display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700;
+            transition: 0.2s; font-family: 'Cairo', sans-serif;
+        }
+        .nav-icon-btn:hover { background: rgba(229,9,20,0.2); color: white; transform: translateY(-2px); }
+        .nav-icon-btn i { color: var(--accent-red); }
+        .nav-badge {
+            background: var(--accent-red); color: white; border-radius: 50%;
+            min-width: 18px; height: 18px; font-size: 11px; display: flex; align-items: center; justify-content: center;
+            padding: 0 3px;
+        }
+
+        /* ====== موبايل - إصلاحات شاملة ====== */
+        @media (max-width: 850px) {
+            body { padding-top: 65px; }
+            nav { padding: 0 4%; height: 65px; }
+            .logo { font-size: 20px; }
+            .nav-links { display: none; }
+            .mobile-menu-toggle { display: block; }
+
+            /* إصلاح البحث على الموبايل */
+            .search-wrapper { position: static; }
+            .search-input {
+                position: fixed;
+                top: 75px;
+                right: 4%;
+                left: 4%;
+                width: 92%;
+                transform: scaleX(0) translateY(0);
+                transform-origin: right top;
+                border-radius: 16px;
+                z-index: 999;
+            }
+            .search-input.active {
+                transform: scaleX(1) translateY(0);
+            }
+
+            /* ناف أيقونات */
+            .nav-icon-btn span { display: none; }
+            .nav-icon-btn { padding: 8px 10px; }
+
+            /* السلايدر */
+            .swiper { height: 300px; }
+            .slide-title { font-size: 18px; }
+            .slide-desc { max-width: 95%; font-size: 12px; display: none; }
+            .slide-content { padding: 20px 16px 16px; }
+            .slide-btn { padding: 8px 14px; font-size: 13px; margin-top: 8px; }
+            .slide-info { gap: 8px; }
+            .swiper-button-next, .swiper-button-prev { width: 34px; height: 34px; font-size: 12px; }
+
+            /* الشبكة */
+            .grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+            .card img { height: 210px; }
+
+            /* صفحة المشاهدة */
+            .watch-container { padding: 10px; }
+            .player-section { border-radius: 16px; }
+            .servers-tabs {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+                margin: 12px 0;
+            }
+            .servers-buttons {
+                width: 100%;
+                justify-content: flex-start;
+                max-height: 110px;
+                gap: 8px;
+            }
+            .server-btn { font-size: 11px; padding: 5px 10px; }
+            .subtitles-control { width: 100%; }
+            .cc-btn { width: 100%; justify-content: center; }
+            .subtitles-panel {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                width: 100%;
+                border-radius: 24px 24px 0 0;
+                min-width: unset;
+                z-index: 500;
+            }
+
+            /* تفاصيل المحتوى */
+            .watch-container > div > div[style*="flex"] {
+                flex-direction: column !important;
+            }
+
+            /* الاقتراحات */
+            .suggestions-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+            .suggestion-card img { height: 175px; }
+
+            /* التوست */
+            .toast { bottom: 16px; right: 16px; left: 16px; font-size: 13px; text-align: center; }
+
+            /* قوائمي */
+            .my-list-tab { padding: 8px 14px; font-size: 13px; }
+
+            /* مودال الترلر */
+            .trailer-modal { border-radius: 20px; }
+            .trailer-modal-header { padding: 14px 16px; }
+            .trailer-modal-title { font-size: 15px; }
+        }
+
+        @media (max-width: 480px) {
+            .logo { font-size: 17px; }
+            .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .card img { height: 190px; }
+            .swiper { height: 240px; }
+            .slide-title { font-size: 15px; }
+            .slide-btn { padding: 6px 10px; font-size: 12px; }
+            .nav-icon-btn { padding: 6px 8px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div style="display: flex; align-items: center; gap: 25px;">
+        <a href="?" class="logo">M.DIA<span> CINEMA</span></a>
+        <div class="nav-links">
+            <div class="nav-item"><a href="#" class="nav-link" id="moviesNav"><i class="fas fa-film"></i> أفلام</a><div class="dropdown-menu" id="movieGenresMenu"></div></div>
+            <div class="nav-item"><a href="#" class="nav-link" id="tvNav"><i class="fas fa-tv"></i> مسلسلات</a><div class="dropdown-menu" id="tvGenresMenu"></div></div>
+        </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <button class="nav-icon-btn" id="navWatchLaterBtn"><i class="fas fa-clock"></i><span>مشاهدة لاحقاً</span><span class="nav-badge" id="watchLaterBadge" style="display:none">0</span></button>
+        <button class="nav-icon-btn" id="navFavoritesBtn"><i class="fas fa-heart"></i><span>المفضلة</span><span class="nav-badge" id="favoritesBadge" style="display:none">0</span></button>
+        <div class="search-wrapper"><i class="fas fa-search search-icon" id="searchIcon"></i><input type="text" id="searchInput" class="search-input" placeholder="ابحث عن فيلم أو مسلسل..."></div>
+        <div class="mobile-menu-toggle" id="mobileMenuToggle"><i class="fas fa-bars"></i></div>
+    </div>
+</nav>
+
+<div class="mobile-sidebar" id="mobileSidebar">
+    <a href="#" id="mobileMovies"><i class="fas fa-film"></i> أفلام</a>
+    <a href="#" id="mobileTv"><i class="fas fa-tv"></i> مسلسلات</a>
+    <a href="#" id="mobileWatchLater"><i class="fas fa-clock"></i> مشاهدة لاحقاً</a>
+    <a href="#" id="mobileFavorites"><i class="fas fa-heart"></i> المفضلة</a>
+    <hr>
+    <div id="mobileGenresList"></div>
+</div>
+<div class="overlay" id="overlay"></div>
+
+<!-- الصفحة الرئيسية -->
+<div id="homePage">
+    <div class="hero-slider swiper-container" style="margin: 0 5% 30px 5%; width: auto;">
+        <div class="swiper-wrapper" id="mainSlider"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+    <div class="container">
+        <div class="section-header"><h2 id="sectionTitle">🔥 الأكثر مشاهدة اليوم</h2></div>
+        <div id="mainGrid" class="grid"></div>
+        <div id="paginationControls" class="pagination-container"></div>
+    </div>
+</div>
+
+<!-- صفحة المشاهدة -->
+<div id="watchPage" class="watch-container"><div id="contentDetails"></div></div>
+
+<!-- صفحة قوائمي -->
+<div id="myListsPage" class="my-lists-page">
+    <div class="my-lists-tabs">
+        <button class="my-list-tab active" id="tabWatchLater"><i class="fas fa-clock"></i> مشاهدة لاحقاً</button>
+        <button class="my-list-tab" id="tabFavorites"><i class="fas fa-heart"></i> المفضلة</button>
+    </div>
+    <div id="myListsGrid" class="grid"></div>
+</div>
+
+<!-- مودال الإعلان الترويجي -->
+<div class="trailer-modal-overlay" id="trailerModalOverlay">
+    <div class="trailer-modal">
+        <div class="trailer-modal-header">
+            <div class="trailer-modal-title" id="trailerModalTitle">🎬 الإعلان الترويجي</div>
+            <button class="trailer-modal-close" id="trailerModalClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="trailerModalBody"></div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    const TMDB_KEY = "036341f6d098de985dc16d2543e89cb2";
+
+    const SERVERS = [
+        { name: "VidSrc.to ⭐", url: "https://vidsrc.to/embed", subParam: "sub.file" },
+        { name: "VidSrc.xyz", url: "https://vidsrc.xyz/embed", subParam: "sub" },
+        { name: "VidSrc.pro", url: "https://vidsrc.pro/embed", subParam: "sub" },
+        { name: "VidSrc.net", url: "https://vidsrc.net/embed", subParam: "sub" },
+        { name: "VidSrc.me", url: "https://vidsrc.me/embed", subParam: "sub" },
+        { name: "2Embed.cc", url: "https://www.2embed.cc/embed", subParam: "sub" },
+        { name: "Embed.su", url: "https://embed.su/embed", subParam: "sub" },
+        { name: "SuperEmbed", url: "https://multiembed.mov/directstream.php", subParam: "sub" },
+        { name: "NontonGo", url: "https://www.NontonGo.win/embed", subParam: "sub" },
+        { name: "AutoEmbed", url: "https://autoembed.co/tv/tmdb", subParam: "sub" },
+        { name: "VidLink.pro", url: "https://vidlink.pro/tv", subParam: "sub" },
+        { name: "MoviesAPI", url: "https://moviesapi.club/tv", subParam: "sub" }
+    ];
+
+    let currentSubtitle = { code: "ar", display: "العربية - ترجمة احترافية", badge: "🇸🇦 عربي", srtContent: null };
+    const SUBTITLE_OPTIONS = [
+        { code: "ar", display: "العربية - ترجمة احترافية", badge: "🇸🇦 عربي" },
+        { code: "en", display: "English (Original)", badge: "🇬🇧 English" },
+        { code: "none", display: "بدون ترجمة", badge: "🚫 إيقاف" },
+        { code: "custom", display: "رفع ترجمة SRT", badge: "📁 مخصص" }
+    ];
+
+    let currentWatchData = { id: null, type: null, currentServerIndex: 0, currentSeason: 1, currentEpisode: null, tmdbData: null, seasonsList: [] };
+    let currentPage = 1, currentTotalPages = 1, currentDiscoverType = null, currentGenreId = null, currentGenreName = null, isSearchMode = false, searchQuery = "";
+    let swiperInstance = null;
+    let customSubtitleBlobUrl = null;
+
+    // ===== قوائم المستخدم =====
+    function getList(key) { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch(e) { return []; } }
+    function saveList(key, list) { localStorage.setItem(key, JSON.stringify(list)); }
+    function isInList(key, id) { return getList(key).some(item => String(item.id) === String(id)); }
+    function toggleInList(key, item) {
+        let list = getList(key);
+        const idx = list.findIndex(i => String(i.id) === String(item.id));
+        if (idx >= 0) { list.splice(idx, 1); } else { list.push(item); }
+        saveList(key, list);
+        updateNavBadges();
+        return idx < 0;
+    }
+    function updateNavBadges() {
+        const wl = getList('watchLater').length;
+        const fv = getList('favorites').length;
+        const wlBadge = document.getElementById('watchLaterBadge');
+        const fvBadge = document.getElementById('favoritesBadge');
+        if(wlBadge) { wlBadge.textContent = wl; wlBadge.style.display = wl > 0 ? 'flex' : 'none'; }
+        if(fvBadge) { fvBadge.textContent = fv; fvBadge.style.display = fv > 0 ? 'flex' : 'none'; }
+    }
+
+    // ===== تقييم النجوم =====
+    function getUserRating(id) { return parseInt(localStorage.getItem(`rating_${id}`) || '0'); }
+    function setUserRating(id, rating) { localStorage.setItem(`rating_${id}`, rating); }
+
+    const GENRES = {
+        movie: [
+            { id: 28, name: "🔥 أكشن", icon: "fas fa-fist-raised" },
+            { id: 35, name: "😂 كوميديا", icon: "fas fa-laugh" },
+            { id: 27, name: "😱 رعب", icon: "fas fa-ghost" },
+            { id: 10749, name: "💖 رومانسي", icon: "fas fa-heart" },
+            { id: 878, name: "🚀 خيال علمي", icon: "fas fa-rocket" },
+            { id: 14, name: "🧙 فانتازيا", icon: "fas fa-magic" },
+            { id: 18, name: "🎭 دراما", icon: "fas fa-mask" }
+        ],
+        tv: [
+            { id: 10759, name: "⚡ أكشن", icon: "fas fa-bolt" },
+            { id: 35, name: "😂 كوميديا", icon: "fas fa-laugh-squint" },
+            { id: 18, name: "🎭 دراما", icon: "fas fa-theater-masks" },
+            { id: 10765, name: "✨ فانتازيا", icon: "fas fa-dragon" },
+            { id: 10765, name: "🛸 خيال علمي", icon: "fas fa-space-shuttle" },
+            { id: 9648, name: "🔍 غموض", icon: "fas fa-search" }
+        ]
+    };
+
+    function showToast(msg) {
+        const existing = document.querySelector('.toast');
+        if(existing) existing.remove();
+        let toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerHTML = `<i class="fas fa-check-circle" style="color: var(--accent-red); margin-left: 10px;"></i> ${msg}`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+
+    function buildEmbedUrl(server, type, id, season, episode, lang) {
+        let baseUrl = server.url.endsWith('/') ? server.url.slice(0, -1) : server.url;
+        let url = '';
+        if (server.name.includes('VidSrc.to')) {
+            url = type === 'movie' ? `${baseUrl}/movie/${id}` : `${baseUrl}/tv/${id}/${season || 1}/${episode || 1}`;
+        } else if (server.name.includes('AutoEmbed') || server.name.includes('VidLink') || server.name.includes('MoviesAPI')) {
+            url = type === 'movie' ? `${baseUrl}/${id}` : `${baseUrl}/${id}-${season || 1}-${episode || 1}`;
+        } else if (server.name.includes('SuperEmbed')) {
+            url = type === 'movie' ? `${baseUrl}?video_id=${id}&tmdb=1` : `${baseUrl}?video_id=${id}&tmdb=1&s=${season || 1}&e=${episode || 1}`;
+        } else {
+            url = type === 'movie' ? `${baseUrl}/movie/${id}` : `${baseUrl}/tv/${id}/${season || 1}/${episode || 1}`;
+        }
+        let separator = url.includes('?') ? '&' : '?';
+        if (lang === 'ar') url += `${separator}${server.subParam}=ar`;
+        else if (lang === 'en') url += `${separator}${server.subParam}=en`;
+        else if (lang === 'none') url += `${separator}${server.subParam}=false`;
+        else url += `${separator}${server.subParam}=ar`;
+        return url;
+    }
+
+    function updatePlayerSrc() {
+        const iframe = document.getElementById('mainPlayerIframe');
+        if (!iframe) return;
+        const { id, type, currentServerIndex, currentSeason, currentEpisode } = currentWatchData;
+        const currentServer = SERVERS[currentServerIndex];
+        if (!currentServer || !id) return;
+        if (type === 'tv' && (currentEpisode === null || currentEpisode === undefined)) {
+            iframe.src = 'about:blank'; showToast("⚠️ اختر حلقة أولاً"); return;
+        }
+        let lang = currentSubtitle.code;
+        if (lang === 'custom' && currentSubtitle.srtContent) lang = 'ar';
+        const newSrc = buildEmbedUrl(currentServer, type, id, currentSeason, currentEpisode, lang);
+        iframe.src = newSrc;
+        let subMsg = lang === 'ar' ? '✓ ترجمة عربية مفعلة' : (lang === 'en' ? '✓ English subtitles' : (lang === 'none' ? '✗ بدون ترجمة' : '✓ ترجمة مخصصة'));
+        showToast(`🎬 سيرفر: ${currentServer.name} | ${subMsg}`);
+    }
+
+    function renderServerButtons() {
+        const container = document.getElementById('serversButtonsContainer');
+        if (!container) return;
+        container.innerHTML = SERVERS.map((server, idx) => `
+            <button class="server-btn ${idx === currentWatchData.currentServerIndex ? 'active-server' : ''}" data-server-index="${idx}">
+                <i class="fas fa-server"></i> ${server.name}
+            </button>
+        `).join('');
+        document.querySelectorAll('.server-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const newIndex = parseInt(btn.dataset.serverIndex);
+                if (newIndex === currentWatchData.currentServerIndex) return;
+                currentWatchData.currentServerIndex = newIndex;
+                renderServerButtons(); updatePlayerSrc();
+            });
+        });
+    }
+
+    function injectSubtitlesUI() {
+        const serversTabs = document.getElementById('serversTabs');
+        if (!serversTabs) return;
+        const existing = document.querySelector('.subtitles-control');
+        if (existing) existing.remove();
+        const ccDiv = document.createElement('div');
+        ccDiv.className = 'subtitles-control';
+        ccDiv.innerHTML = `
+            <div class="cc-btn" id="ccButton"><i class="fas fa-closed-captioning"></i> <span>ترجمة عربية</span> <i class="fas fa-chevron-down"></i></div>
+            <div class="subtitles-panel" id="subtitlesPanel">
+                <div style="position:absolute; top:12px; left:12px; cursor:pointer;" id="closeSubPanel"><i class="fas fa-times"></i></div>
+                <div class="panel-title">📖 إعدادات الترجمة</div>
+                <div class="subtitle-list" id="subtitleListContainer"></div>
+                <div class="upload-srt">
+                    <label for="srtUpload"><i class="fas fa-upload"></i> رفع ملف SRT</label>
+                    <input type="file" id="srtUpload" accept=".srt" style="display:none">
+                    <span id="srtFileName" style="font-size:12px; color:#aaa;"></span>
+                </div>
+            </div>
+        `;
+        serversTabs.appendChild(ccDiv);
+        const ccButton = document.getElementById('ccButton');
+        const subtitlePanel = document.getElementById('subtitlesPanel');
+        const closeBtn = document.getElementById('closeSubPanel');
+        const srtInput = document.getElementById('srtUpload');
+        function renderSubList() {
+            const container = document.getElementById('subtitleListContainer');
+            if(!container) return;
+            container.innerHTML = SUBTITLE_OPTIONS.map(opt => `
+                <div class="subtitle-item ${currentSubtitle.code === opt.code ? 'active-sub' : ''}" data-code="${opt.code}">
+                    <span>${opt.display}</span><span>${opt.badge}</span>
+                </div>
+            `).join('');
+            document.querySelectorAll('.subtitle-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    let code = item.dataset.code;
+                    if (code === 'custom') { srtInput.click(); return; }
+                    currentSubtitle.code = code; updatePlayerSrc(); renderSubList(); subtitlePanel.classList.remove('open');
+                    const btnSpan = ccButton.querySelector('span');
+                    if(btnSpan) { const sel = SUBTITLE_OPTIONS.find(o => o.code === code); btnSpan.innerText = sel ? sel.display : 'ترجمة'; }
+                });
+            });
+        }
+        srtInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file && file.name.endsWith('.srt')) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    currentSubtitle.srtContent = ev.target.result; currentSubtitle.code = 'custom'; updatePlayerSrc(); renderSubList();
+                    document.getElementById('srtFileName').innerText = file.name; showToast("✓ تم رفع الترجمة المخصصة"); subtitlePanel.classList.remove('open');
+                    if(ccButton.querySelector('span')) ccButton.querySelector('span').innerText = 'ترجمة مخصصة';
+                };
+                reader.readAsText(file, 'UTF-8');
+            } else showToast("❌ يرجى رفع ملف SRT صالح");
+        });
+        ccButton.addEventListener('click', (e) => { e.stopPropagation(); subtitlePanel.classList.toggle('open'); renderSubList(); });
+        if(closeBtn) closeBtn.addEventListener('click', (e) => { e.stopPropagation(); subtitlePanel.classList.remove('open'); });
+        document.addEventListener('click', function outside(e) { if(subtitlePanel && subtitlePanel.classList.contains('open') && !ccDiv.contains(e.target)) subtitlePanel.classList.remove('open'); });
+        renderSubList();
+    }
+
+    async function buildHeroSlider() {
+        const sliderWrapper = document.getElementById('mainSlider');
+        if(!sliderWrapper) return;
+        try {
+            const res = await fetch(`https://api.themoviedb.org/3/trending/all/week?api_key=${TMDB_KEY}&language=ar`);
+            const data = await res.json();
+            // ✅ إصلاح: استبعاد "person" لأن TMDB لا يدعم videos لهم
+            const trending = data.results.filter(item => item.media_type === 'movie' || item.media_type === 'tv').slice(0, 8);
+            sliderWrapper.innerHTML = trending.map(item => {
+                const title = item.title || item.name;
+                const backdrop = item.backdrop_path ? `https://image.tmdb.org/t/p/original${item.backdrop_path}` : 'https://placehold.co/1280x720';
+                const vote = item.vote_average?.toFixed(1) || '0';
+                const type = item.media_type === 'movie' ? 'فيلم' : 'مسلسل';
+                const overview = item.overview?.slice(0, 100) || '';
+                return `<div class="swiper-slide" data-id="${item.id}" data-type="${item.media_type}">
+                    <img class="slide-bg" src="${backdrop}">
+                    <div class="slide-content">
+                        <div class="slide-title">${title}</div>
+                        <div class="slide-info"><span class="slide-rating">⭐ ${vote}</span><span class="slide-type">${type}</span></div>
+                        <div class="slide-desc">${overview}</div>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <button class="slide-btn watch-now-btn"><i class="fas fa-play"></i> مشاهدة الآن</button>
+                            <button class="slide-btn trailer-slide-btn" style="background:rgba(255,255,255,0.15); backdrop-filter:blur(8px);"><i class="fas fa-film" style="color:var(--accent-gold)"></i> الإعلان</button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+            document.querySelectorAll('.swiper-slide').forEach(slide => {
+                slide.querySelector('.watch-now-btn')?.addEventListener('click', (e) => { e.stopPropagation(); navigateToWatch(slide.dataset.id, slide.dataset.type); });
+                slide.querySelector('.trailer-slide-btn')?.addEventListener('click', (e) => { e.stopPropagation(); openTrailerModal(slide.dataset.id, slide.dataset.type, ''); });
+                slide.addEventListener('click', () => navigateToWatch(slide.dataset.id, slide.dataset.type));
+            });
+            if(swiperInstance) swiperInstance.destroy(true, true);
+            swiperInstance = new Swiper('.hero-slider', { loop: true, autoplay: { delay: 4500 }, pagination: { el: '.swiper-pagination', clickable: true }, navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' }, speed: 700 });
+        } catch(e) { console.error(e); }
+    }
+
+    // ✅ فتح الإعلان الترويجي مباشرة في YouTube (أضمن من الـ embed)
+    async function openTrailerModal(id, type, title) {
+        if (!id || !type || (type !== 'movie' && type !== 'tv')) {
+            showToast("⚠️ لا يوجد إعلان ترويجي لهذا المحتوى");
+            return;
+        }
+        const overlay = document.getElementById('trailerModalOverlay');
+        const body = document.getElementById('trailerModalBody');
+        const modalTitle = document.getElementById('trailerModalTitle');
+        modalTitle.textContent = `🎬 الإعلان الترويجي${title ? ' - ' + title : ''}`;
+        body.innerHTML = `<div style="padding:40px; text-align:center;"><i class="fas fa-spinner fa-pulse fa-2x"></i><br><br>جاري البحث عن الإعلان...</div>`;
+        overlay.classList.add('open');
+        try {
+            // نجرب الإنجليزي أولاً لأن الترليرات دايماً متاحة بالإنجليزي
+            const res = await fetch(`https://api.themoviedb.org/3/${type}/${id}/videos?api_key=${TMDB_KEY}&language=en-US`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            const trailer = data.results?.find(v => v.type === 'Trailer' && v.site === 'YouTube')
+                         || data.results?.find(v => v.type === 'Teaser' && v.site === 'YouTube')
+                         || data.results?.find(v => v.site === 'YouTube');
+
+            if (trailer) {
+                const ytUrl = `https://www.youtube.com/watch?v=${trailer.key}`;
+                const ytEmbed = `https://www.youtube-nocookie.com/embed/${trailer.key}?autoplay=1&rel=0&modestbranding=1`;
+                body.innerHTML = `
+                    <div class="trailer-video-wrapper">
+                        <iframe
+                            src="${ytEmbed}"
+                            allowfullscreen
+                            allow="autoplay; encrypted-media; picture-in-picture"
+                            referrerpolicy="no-referrer"
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                    <div style="padding:14px 20px; display:flex; align-items:center; justify-content:space-between; background:rgba(0,0,0,0.4); flex-wrap:wrap; gap:10px;">
+                        <span style="color:var(--text-secondary); font-size:13px;">⚠️ إذا لم يظهر الفيديو، افتحه مباشرة في YouTube</span>
+                        <a href="${ytUrl}" target="_blank" rel="noopener" style="background:var(--accent-red); color:white; padding:8px 20px; border-radius:40px; text-decoration:none; font-weight:700; font-size:14px; display:flex; align-items:center; gap:8px;">
+                            <i class="fab fa-youtube"></i> فتح في YouTube
+                        </a>
+                    </div>`;
+            } else {
+                // لو مش لاقي trailer، نبحث عن الاسم في YouTube مباشرة
+                const contentTitle = title || '';
+                const searchQuery = encodeURIComponent(`${contentTitle} official trailer`);
+                body.innerHTML = `
+                    <div class="trailer-no-video">
+                        <i class="fas fa-video-slash" style="font-size:48px; opacity:0.3; display:block; margin-bottom:16px;"></i>
+                        لا يوجد إعلان ترويجي في قاعدة البيانات
+                        <br><br>
+                        <a href="https://www.youtube.com/results?search_query=${searchQuery}" target="_blank" rel="noopener"
+                           style="background:var(--accent-red); color:white; padding:10px 24px; border-radius:40px; text-decoration:none; font-weight:700; display:inline-flex; align-items:center; gap:8px;">
+                            <i class="fab fa-youtube"></i> ابحث عنه في YouTube
+                        </a>
+                    </div>`;
+            }
+        } catch(e) {
+            body.innerHTML = `
+                <div class="trailer-no-video">
+                    <i class="fas fa-exclamation-triangle" style="font-size:48px; opacity:0.3; display:block; margin-bottom:16px;"></i>
+                    فشل تحميل الإعلان. تحقق من اتصالك بالإنترنت.
+                </div>`;
+        }
+    }
+
+    function closeTrailerModal() {
+        const overlay = document.getElementById('trailerModalOverlay');
+        overlay.classList.remove('open');
+        document.getElementById('trailerModalBody').innerHTML = '';
+    }
+
+    document.getElementById('trailerModalClose').addEventListener('click', closeTrailerModal);
+    document.getElementById('trailerModalOverlay').addEventListener('click', (e) => { if(e.target === document.getElementById('trailerModalOverlay')) closeTrailerModal(); });
+
+    // ===== رندر الكارد =====
+    function renderGrid(items, forceType = null) {
+        const grid = document.getElementById('mainGrid');
+        if (!items?.length) { grid.innerHTML = '<div style="text-align:center; padding:40px;">لا توجد نتائج</div>'; return; }
+        // ✅ إصلاح: استبعاد persons من الشبكة
+        const filtered = items.filter(item => {
+            const mt = forceType || item.media_type;
+            return !mt || mt === 'movie' || mt === 'tv';
+        });
+        grid.innerHTML = filtered.map(item => {
+            const title = item.title || item.name;
+            const poster = item.poster_path ? `https://image.tmdb.org/t/p/w500${item.poster_path}` : 'https://placehold.co/500x750';
+            const vote = item.vote_average?.toFixed(1) || '0';
+            const mediaType = forceType || item.media_type || (item.first_air_date ? 'tv' : 'movie');
+            const userRating = getUserRating(item.id);
+            const inWL = isInList('watchLater', item.id);
+            const inFV = isInList('favorites', item.id);
+            const starsHtml = [1,2,3,4,5].map(s => `<span class="star ${s <= userRating ? 'lit' : ''}" data-val="${s}">★</span>`).join('');
+            return `<div class="card" data-id="${item.id}" data-type="${mediaType}" data-title="${(title||'').replace(/"/g,'')}">
+                <div class="card-actions">
+                    <button class="card-action-btn btn-watchlater ${inWL ? 'active' : ''}" title="مشاهدة لاحقاً" data-id="${item.id}" data-type="${mediaType}" data-title="${(title||'').replace(/"/g,'')}" data-poster="${poster}">
+                        <i class="fas fa-clock"></i>
+                    </button>
+                    <button class="card-action-btn btn-favorite ${inFV ? 'active' : ''}" title="إضافة للمفضلة" data-id="${item.id}" data-type="${mediaType}" data-title="${(title||'').replace(/"/g,'')}" data-poster="${poster}">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                </div>
+                <div class="rating-badge">⭐ ${vote}</div>
+                <img src="${poster}" loading="lazy">
+                <div class="card-info">
+                    <div style="font-weight:bold;">${title}</div>
+                    <div class="card-stars" data-id="${item.id}">${starsHtml}</div>
+                </div>
+            </div>`;
+        }).join('');
+
+        grid.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                if(e.target.closest('.card-actions') || e.target.closest('.card-stars')) return;
+                navigateToWatch(card.dataset.id, card.dataset.type);
+            });
+        });
+
+        grid.querySelectorAll('.btn-watchlater').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const added = toggleInList('watchLater', { id: btn.dataset.id, type: btn.dataset.type, title: btn.dataset.title, poster: btn.dataset.poster });
+                btn.classList.toggle('active', added);
+                showToast(added ? `✓ أُضيف "${btn.dataset.title}" لمشاهدة لاحقاً` : `✗ أُزيل "${btn.dataset.title}" من القائمة`);
+            });
+        });
+
+        grid.querySelectorAll('.btn-favorite').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const added = toggleInList('favorites', { id: btn.dataset.id, type: btn.dataset.type, title: btn.dataset.title, poster: btn.dataset.poster });
+                btn.classList.toggle('active', added);
+                showToast(added ? `❤️ أُضيف "${btn.dataset.title}" للمفضلة` : `💔 أُزيل "${btn.dataset.title}" من المفضلة`);
+            });
+        });
+
+        grid.querySelectorAll('.card-stars').forEach(starsContainer => {
+            const id = starsContainer.dataset.id;
+            starsContainer.querySelectorAll('.star').forEach(star => {
+                star.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const val = parseInt(star.dataset.val);
+                    setUserRating(id, val);
+                    starsContainer.querySelectorAll('.star').forEach(s => s.classList.toggle('lit', parseInt(s.dataset.val) <= val));
+                    showToast(`⭐ قيّمت بـ ${val}/5`);
+                });
+                star.addEventListener('mouseenter', () => {
+                    const val = parseInt(star.dataset.val);
+                    starsContainer.querySelectorAll('.star').forEach(s => s.style.color = parseInt(s.dataset.val) <= val ? 'var(--accent-gold)' : '#444');
+                });
+                star.addEventListener('mouseleave', () => {
+                    const saved = getUserRating(id);
+                    starsContainer.querySelectorAll('.star').forEach(s => s.style.color = parseInt(s.dataset.val) <= saved ? 'var(--accent-gold)' : '#444');
+                });
+            });
+        });
+    }
+
+    // ===== صفحة قوائمي =====
+    function showMyListsPage(defaultTab = 'watchLater') {
+        hideAllPages();
+        document.getElementById('myListsPage').style.display = 'block';
+        activateListTab(defaultTab);
+    }
+    function activateListTab(tab) {
+        document.getElementById('tabWatchLater').classList.toggle('active', tab === 'watchLater');
+        document.getElementById('tabFavorites').classList.toggle('active', tab === 'favorites');
+        renderMyList(tab);
+    }
+    function renderMyList(tab) {
+        const grid = document.getElementById('myListsGrid');
+        const items = getList(tab === 'watchLater' ? 'watchLater' : 'favorites');
+        if (!items.length) {
+            grid.innerHTML = `<div class="empty-list" style="grid-column:1/-1;"><i class="fas ${tab === 'watchLater' ? 'fa-clock' : 'fa-heart'}"></i>${tab === 'watchLater' ? 'قائمة المشاهدة لاحقاً فارغة' : 'قائمة المفضلة فارغة'}</div>`;
+            return;
+        }
+        grid.innerHTML = items.map(item => {
+            const userRating = getUserRating(item.id);
+            const starsHtml = [1,2,3,4,5].map(s => `<span class="star ${s <= userRating ? 'lit' : ''}" data-val="${s}">★</span>`).join('');
+            return `<div class="card" data-id="${item.id}" data-type="${item.type}" data-title="${(item.title||'').replace(/"/g,'')}">
+                <div class="card-actions">
+                    <button class="card-action-btn btn-removelist" title="إزالة من القائمة" data-tab="${tab}" data-id="${item.id}" style="background:rgba(229,9,20,0.8); color:white;">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                <img src="${item.poster}" loading="lazy">
+                <div class="card-info">
+                    <div style="font-weight:bold;">${item.title || 'بدون عنوان'}</div>
+                    <div class="card-stars" data-id="${item.id}">${starsHtml}</div>
+                </div>
+            </div>`;
+        }).join('');
+        grid.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                if(e.target.closest('.card-actions') || e.target.closest('.card-stars')) return;
+                navigateToWatch(card.dataset.id, card.dataset.type);
+            });
+        });
+        grid.querySelectorAll('.btn-removelist').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const key = btn.dataset.tab === 'watchLater' ? 'watchLater' : 'favorites';
+                let list = getList(key);
+                list = list.filter(i => String(i.id) !== String(btn.dataset.id));
+                saveList(key, list);
+                updateNavBadges();
+                renderMyList(btn.dataset.tab);
+            });
+        });
+        grid.querySelectorAll('.card-stars').forEach(starsContainer => {
+            const id = starsContainer.dataset.id;
+            starsContainer.querySelectorAll('.star').forEach(star => {
+                star.addEventListener('click', (e) => { e.stopPropagation(); const val = parseInt(star.dataset.val); setUserRating(id, val); starsContainer.querySelectorAll('.star').forEach(s => s.classList.toggle('lit', parseInt(s.dataset.val) <= val)); showToast(`⭐ قيّمت بـ ${val}/5`); });
+                star.addEventListener('mouseenter', () => { const val = parseInt(star.dataset.val); starsContainer.querySelectorAll('.star').forEach(s => s.style.color = parseInt(s.dataset.val) <= val ? 'var(--accent-gold)' : '#444'); });
+                star.addEventListener('mouseleave', () => { const saved = getUserRating(id); starsContainer.querySelectorAll('.star').forEach(s => s.style.color = parseInt(s.dataset.val) <= saved ? 'var(--accent-gold)' : '#444'); });
+            });
+        });
+    }
+    document.getElementById('tabWatchLater').addEventListener('click', () => activateListTab('watchLater'));
+    document.getElementById('tabFavorites').addEventListener('click', () => activateListTab('favorites'));
+
+    // ===== الاقتراحات =====
+    async function renderSuggestions(id, type) {
+        const container = document.getElementById('suggestionsSection');
+        if (!container) return;
+        try {
+            const res = await fetch(`https://api.themoviedb.org/3/${type}/${id}/similar?api_key=${TMDB_KEY}&language=ar&page=1`);
+            const data = await res.json();
+            const items = (data.results || []).filter(i => i.poster_path).slice(0, 12);
+            if (!items.length) { container.style.display = 'none'; return; }
+            container.innerHTML = `
+                <div class="suggestions-section">
+                    <div class="section-header" style="border-right-color: var(--accent-gold);">
+                        <h2>🍿 قد يعجبك أيضاً</h2>
+                    </div>
+                    <div class="suggestions-grid">
+                        ${items.map(item => {
+                            const title = item.title || item.name;
+                            const poster = `https://image.tmdb.org/t/p/w500${item.poster_path}`;
+                            const vote = item.vote_average?.toFixed(1) || '0';
+                            return `<div class="suggestion-card" onclick="navigateToWatch('${item.id}','${type}')">
+                                <span class="s-rating">⭐ ${vote}</span>
+                                <img src="${poster}" loading="lazy">
+                                <div class="s-info">${title}</div>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                </div>`;
+        } catch(e) { container.style.display = 'none'; }
+    }
+
+    async function fetchDataAndRender(page = 1) {
+        let url = "";
+        if (isSearchMode && searchQuery.trim()) {
+            url = `https://api.themoviedb.org/3/search/multi?api_key=${TMDB_KEY}&language=ar&query=${encodeURIComponent(searchQuery)}&page=${page}`;
+        } else if (currentDiscoverType) {
+            let base = `https://api.themoviedb.org/3/discover/${currentDiscoverType}?api_key=${TMDB_KEY}&language=ar&sort_by=popularity.desc&page=${page}`;
+            if (currentGenreId) base += `&with_genres=${currentGenreId}`;
+            url = base;
+        } else {
+            url = `https://api.themoviedb.org/3/trending/all/day?api_key=${TMDB_KEY}&language=ar&page=${page}`;
+        }
+        const res = await fetch(url); const data = await res.json(); const results = data.results || [];
+        currentTotalPages = Math.min(data.total_pages || 1, 500);
+        let titleText = isSearchMode ? `🔍 نتائج البحث: "${searchQuery}"` : (currentGenreName ? `🎬 ${currentGenreName}` : "🔥 الأكثر مشاهدة اليوم");
+        document.getElementById('sectionTitle').innerText = titleText;
+        renderGrid(results, currentDiscoverType); renderPagination(page); currentPage = page;
+    }
+
+    function renderPagination(currentPage) {
+        const container = document.getElementById('paginationControls'); if (!container || currentTotalPages <= 1) { if(container) container.innerHTML = ''; return; }
+        let startPage = Math.max(1, currentPage - 2), endPage = Math.min(currentTotalPages, startPage + 4);
+        let html = `<button class="page-btn ${currentPage === 1 ? 'disabled' : ''}" data-page="${currentPage-1}">السابق</button>`;
+        for (let i = startPage; i <= endPage; i++) html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
+        html += `<button class="page-btn ${currentPage === currentTotalPages ? 'disabled' : ''}" data-page="${currentPage+1}">التالي</button><span class="page-info">الصفحة ${currentPage} من ${currentTotalPages}</span>`;
+        container.innerHTML = html;
+        container.querySelectorAll('.page-btn[data-page]').forEach(btn => { btn.addEventListener('click', async () => { let pg = parseInt(btn.dataset.page); if(pg && pg !== currentPage) { await fetchDataAndRender(pg); window.scrollTo({ top: 200 }); } }); });
+    }
+
+    function navigateToWatch(id, type) { window.history.pushState({}, '', `?id=${id}&type=${type}`); showWatchPage(id, type); }
+
+    function hideAllPages() {
+        document.getElementById('homePage').style.display = 'none';
+        document.getElementById('watchPage').style.display = 'none';
+        document.getElementById('myListsPage').style.display = 'none';
+    }
+
+    function initNav() {
+        const movieMenu = document.getElementById('movieGenresMenu'); const tvMenu = document.getElementById('tvGenresMenu');
+        movieMenu.innerHTML = GENRES.movie.map(g => `<a href="#" data-type="movie" data-id="${g.id}" data-name="${g.name}"><i class="${g.icon}"></i> ${g.name}</a>`).join('');
+        tvMenu.innerHTML = GENRES.tv.map(g => `<a href="#" data-type="tv" data-id="${g.id}" data-name="${g.name}"><i class="${g.icon}"></i> ${g.name}</a>`).join('');
+        document.querySelectorAll('#movieGenresMenu a, #tvGenresMenu a').forEach(link => { link.addEventListener('click', (e) => { e.preventDefault(); resetAndLoadGenre(link.dataset.type, link.dataset.id, link.dataset.name); }); });
+        document.getElementById('moviesNav').addEventListener('click', (e) => { e.preventDefault(); resetAndLoadGenre('movie', null, 'أفلام'); });
+        document.getElementById('tvNav').addEventListener('click', (e) => { e.preventDefault(); resetAndLoadGenre('tv', null, 'مسلسلات'); });
+        document.getElementById('mobileMovies').addEventListener('click', (e) => { e.preventDefault(); closeSidebar(); resetAndLoadGenre('movie', null, 'أفلام'); });
+        document.getElementById('mobileTv').addEventListener('click', (e) => { e.preventDefault(); closeSidebar(); resetAndLoadGenre('tv', null, 'مسلسلات'); });
+        document.getElementById('mobileWatchLater').addEventListener('click', (e) => { e.preventDefault(); closeSidebar(); showMyListsPage('watchLater'); });
+        document.getElementById('mobileFavorites').addEventListener('click', (e) => { e.preventDefault(); closeSidebar(); showMyListsPage('favorites'); });
+        document.getElementById('navWatchLaterBtn').addEventListener('click', () => showMyListsPage('watchLater'));
+        document.getElementById('navFavoritesBtn').addEventListener('click', () => showMyListsPage('favorites'));
+        const mobileGenres = document.getElementById('mobileGenresList');
+        mobileGenres.innerHTML = `<strong>🎬 تصنيفات الأفلام</strong><br>` + GENRES.movie.map(g => `<a href="#" data-type="movie" data-id="${g.id}" data-name="${g.name}" class="mobile-genre-link" style="display:inline-block; margin:5px; background:#1e1e2a; padding:6px 12px; border-radius:40px;">${g.name}</a>`).join('') + `<br><br><strong>📺 تصنيفات المسلسلات</strong><br>` + GENRES.tv.map(g => `<a href="#" data-type="tv" data-id="${g.id}" data-name="${g.name}" class="mobile-genre-link" style="display:inline-block; margin:5px; background:#1e1e2a; padding:6px 12px; border-radius:40px;">${g.name}</a>`).join('');
+        document.querySelectorAll('.mobile-genre-link').forEach(link => { link.addEventListener('click', (e) => { e.preventDefault(); closeSidebar(); resetAndLoadGenre(link.dataset.type, link.dataset.id, link.dataset.name); }); });
+    }
+
+    async function resetAndLoadGenre(type, id, name) {
+        isSearchMode = false; searchQuery = ""; document.getElementById('searchInput').value = "";
+        currentDiscoverType = type; currentGenreId = id; currentGenreName = name; currentPage = 1;
+        await fetchDataAndRender(1);
+        hideAllPages();
+        document.getElementById('homePage').style.display = 'block';
+        window.scrollTo({ top: 0 }); await buildHeroSlider();
+    }
+
+    function closeSidebar() { document.getElementById('mobileSidebar').classList.remove('open'); document.getElementById('overlay').classList.remove('active'); }
+
+    async function showHomePage() {
+        isSearchMode = false; searchQuery = ""; currentDiscoverType = null; currentGenreId = null; currentGenreName = null; currentPage = 1;
+        await fetchDataAndRender(1);
+        hideAllPages();
+        document.getElementById('homePage').style.display = 'block';
+        await buildHeroSlider();
+    }
+
+    async function loadEpisodes(seasonNum, tvId) {
+        const container = document.getElementById('episodesGrid'); if(!container) return; container.innerHTML = '<div>جاري التحميل...</div>';
+        try {
+            const res = await fetch(`https://api.themoviedb.org/3/tv/${tvId}/season/${seasonNum}?api_key=${TMDB_KEY}&language=ar`);
+            const data = await res.json(); const episodes = data.episodes || [];
+            if(episodes.length === 0) { container.innerHTML = '<div>لا توجد حلقات</div>'; return; }
+            container.innerHTML = episodes.map(ep => `<div class="episode-item" data-ep="${ep.episode_number}">حلقة ${ep.episode_number}<br><small>${ep.name?.slice(0,20) || ''}</small></div>`).join('');
+            if(!currentWatchData.currentEpisode || !episodes.some(e => e.episode_number === currentWatchData.currentEpisode)) { currentWatchData.currentEpisode = episodes[0].episode_number; }
+            updateEpisodeHighlight();
+            document.querySelectorAll('.episode-item').forEach(el => { el.addEventListener('click', () => { currentWatchData.currentEpisode = parseInt(el.dataset.ep); updatePlayerSrc(); updateEpisodeHighlight(); showToast(`تشغيل حلقة ${currentWatchData.currentEpisode}`); }); });
+            updatePlayerSrc();
+        } catch(e) { container.innerHTML = '<div>فشل تحميل الحلقات</div>'; }
+    }
+
+    function updateEpisodeHighlight() { document.querySelectorAll('.episode-item').forEach(el => { if(parseInt(el.dataset.ep) === currentWatchData.currentEpisode) el.classList.add('episode-highlight'); else el.classList.remove('episode-highlight'); }); }
+
+    async function showWatchPage(id, type) {
+        hideAllPages();
+        document.getElementById('watchPage').style.display = 'block';
+        document.getElementById('contentDetails').innerHTML = '<div style="text-align:center; padding:50px;"><i class="fas fa-spinner fa-pulse fa-3x"></i></div>';
+        try {
+            const res = await fetch(`https://api.themoviedb.org/3/${type}/${id}?api_key=${TMDB_KEY}&language=ar`);
+            const tmdb = await res.json();
+            const creditsRes = await fetch(`https://api.themoviedb.org/3/${type}/${id}/credits?api_key=${TMDB_KEY}&language=ar`);
+            const credits = await creditsRes.json();
+            const castList = credits.cast?.slice(0,6) || [];
+            const posterUrl = tmdb.poster_path ? `https://image.tmdb.org/t/p/w500${tmdb.poster_path}` : '';
+            const title = tmdb.title || tmdb.name;
+            const overview = tmdb.overview || 'لا يوجد وصف.';
+            const year = (tmdb.release_date || tmdb.first_air_date || '').split('-')[0] || 'غير محدد';
+
+            const inWL = isInList('watchLater', id);
+            const inFV = isInList('favorites', id);
+            const userRating = getUserRating(id);
+            const starsHtml = [1,2,3,4,5].map(s => `<span class="star ${s <= userRating ? 'lit' : ''}" data-val="${s}" style="font-size:22px; cursor:pointer; color:${s <= userRating ? 'var(--accent-gold)' : '#444'}; transition:0.15s;">★</span>`).join('');
+
+            let seasonsHtml = ''; let seasonsList = [];
+            if (type === 'tv' && tmdb.seasons) {
+                seasonsList = tmdb.seasons.filter(s => s.season_number > 0);
+                seasonsHtml = `<div style="margin-top:20px;"><div id="seasonSelector" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:15px;"></div><div id="episodesGrid" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:10px;"></div></div>`;
+            }
+
+            const actionsHtml = `
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; align-items:center;">
+                    <button class="trailer-watch-btn" id="watchPageTrailerBtn"><i class="fas fa-film"></i> الإعلان الترويجي</button>
+                    <button class="card-action-btn btn-watchlater ${inWL ? 'active' : ''}" id="watchPageWLBtn" title="مشاهدة لاحقاً" style="width:auto; border-radius:40px; padding:8px 16px; gap:8px; font-size:13px; font-family:'Cairo',sans-serif; font-weight:700;">
+                        <i class="fas fa-clock"></i> ${inWL ? 'في القائمة' : 'مشاهدة لاحقاً'}
+                    </button>
+                    <button class="card-action-btn btn-favorite ${inFV ? 'active' : ''}" id="watchPageFVBtn" title="المفضلة" style="width:auto; border-radius:40px; padding:8px 16px; gap:8px; font-size:13px; font-family:'Cairo',sans-serif; font-weight:700;">
+                        <i class="fas fa-heart"></i> ${inFV ? 'في المفضلة' : 'أضف للمفضلة'}
+                    </button>
+                </div>
+                <div style="margin-top:14px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <span style="font-size:14px; color:var(--text-secondary);">تقييمك:</span>
+                    <div id="watchPageStars" style="display:flex; gap:4px;">${starsHtml}</div>
+                    <span id="watchPageRatingLabel" style="font-size:13px; color:var(--accent-gold);">${userRating > 0 ? userRating+'/5' : ''}</span>
+                </div>`;
+
+            const actorsHtml = `<div style="margin-top:20px;"><strong>🌟 أبرز الممثلين:</strong> <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">${castList.map(a => `<span style="background:#1e1e2a; padding:5px 12px; border-radius:50px; font-size:13px;">${a.name}</span>`).join('')}</div></div>`;
+
+            const serversHtml = `<div class="servers-tabs" id="serversTabs"><div id="serversButtonsContainer" class="servers-buttons"></div></div>`;
+
+            document.getElementById('contentDetails').innerHTML = `
+                <div class="player-section">
+                    <div class="player-wrapper"><iframe id="mainPlayerIframe" src="" allowfullscreen></iframe></div>
+                    ${serversHtml}
+                </div>
+                <div style="display:flex; gap:20px; flex-wrap:wrap; margin-top:20px; background:var(--bg-secondary); padding:18px; border-radius:24px;">
+                    ${posterUrl ? `<img src="${posterUrl}" style="width:150px; border-radius:16px; flex-shrink:0; align-self:flex-start;">` : ''}
+                    <div style="flex:1; min-width:0;">
+                        <h1 style="color:var(--accent-red); font-size:clamp(18px,4vw,28px);">${title}</h1>
+                        <div style="margin-top:8px; color:var(--text-secondary);">⭐ ${tmdb.vote_average?.toFixed(1) || '?'} | 📅 ${year} | ${type === 'movie' ? 'فيلم' : 'مسلسل'}</div>
+                        <p style="margin-top:12px; line-height:1.7; font-size:14px;">${overview}</p>
+                        ${actionsHtml}
+                        ${actorsHtml}
+                    </div>
+                </div>
+                ${seasonsHtml}
+                <div id="suggestionsSection"></div>`;
+
+            currentWatchData = { id, type, tmdbData: tmdb, currentServerIndex: 0, currentSeason: 1, currentEpisode: null, seasonsList };
+            renderServerButtons(); injectSubtitlesUI();
+
+            document.getElementById('watchPageTrailerBtn')?.addEventListener('click', () => openTrailerModal(id, type, title));
+
+            document.getElementById('watchPageWLBtn')?.addEventListener('click', function() {
+                const added = toggleInList('watchLater', { id, type, title, poster: posterUrl });
+                this.classList.toggle('active', added);
+                this.innerHTML = `<i class="fas fa-clock"></i> ${added ? 'في القائمة' : 'مشاهدة لاحقاً'}`;
+                showToast(added ? `✓ أُضيف للمشاهدة لاحقاً` : `✗ أُزيل من القائمة`);
+            });
+            document.getElementById('watchPageFVBtn')?.addEventListener('click', function() {
+                const added = toggleInList('favorites', { id, type, title, poster: posterUrl });
+                this.classList.toggle('active', added);
+                this.innerHTML = `<i class="fas fa-heart"></i> ${added ? 'في المفضلة' : 'أضف للمفضلة'}`;
+                showToast(added ? `❤️ أُضيف للمفضلة` : `💔 أُزيل من المفضلة`);
+            });
+
+            const starsContainer = document.getElementById('watchPageStars');
+            starsContainer?.querySelectorAll('.star').forEach(star => {
+                star.addEventListener('click', () => {
+                    const val = parseInt(star.dataset.val);
+                    setUserRating(id, val);
+                    starsContainer.querySelectorAll('.star').forEach(s => { const sv = parseInt(s.dataset.val); s.classList.toggle('lit', sv <= val); s.style.color = sv <= val ? 'var(--accent-gold)' : '#444'; });
+                    const lbl = document.getElementById('watchPageRatingLabel');
+                    if(lbl) lbl.textContent = val + '/5';
+                    showToast(`⭐ قيّمت "${title}" بـ ${val}/5`);
+                });
+                star.addEventListener('mouseenter', () => {
+                    const val = parseInt(star.dataset.val);
+                    starsContainer.querySelectorAll('.star').forEach(s => s.style.color = parseInt(s.dataset.val) <= val ? 'var(--accent-gold)' : '#444');
+                });
+                star.addEventListener('mouseleave', () => {
+                    const saved = getUserRating(id);
+                    starsContainer.querySelectorAll('.star').forEach(s => s.style.color = parseInt(s.dataset.val) <= saved ? 'var(--accent-gold)' : '#444');
+                });
+            });
+
+            if (type === 'movie') {
+                updatePlayerSrc();
+            } else if (type === 'tv' && seasonsList.length) {
+                currentWatchData.currentSeason = seasonsList[0].season_number;
+                const seasonSelector = document.getElementById('seasonSelector');
+                seasonSelector.innerHTML = seasonsList.map(s => `<button class="season-btn" data-season="${s.season_number}">${s.name || `موسم ${s.season_number}`}</button>`).join('');
+                document.querySelectorAll('.season-btn').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        currentWatchData.currentSeason = parseInt(btn.dataset.season); currentWatchData.currentEpisode = null;
+                        await loadEpisodes(currentWatchData.currentSeason, id);
+                        document.querySelectorAll('.season-btn').forEach(b => b.classList.remove('season-active')); btn.classList.add('season-active');
+                    });
+                });
+                document.querySelector('.season-btn')?.classList.add('season-active');
+                await loadEpisodes(currentWatchData.currentSeason, id);
+            } else if (type === 'tv' && !seasonsList.length) {
+                const eg = document.getElementById('episodesGrid'); if(eg) eg.innerHTML = '<div>لا توجد مواسم متاحة</div>';
+            }
+
+            await renderSuggestions(id, type);
+            window.scrollTo({ top: 0 });
+
+        } catch(e) { document.getElementById('contentDetails').innerHTML = '<div style="text-align:center; color:red; padding:40px;">خطأ في التحميل، تحقق من اتصالك بالإنترنت</div>'; }
+    }
+
+    document.getElementById('searchIcon').addEventListener('click', () => { const inp = document.querySelector('.search-input'); inp.classList.toggle('active'); if(inp.classList.contains('active')) inp.focus(); });
+    document.getElementById('searchInput').addEventListener('keyup', async (e) => {
+        const query = e.target.value.trim();
+        if (query.length > 2) { isSearchMode = true; searchQuery = query; currentDiscoverType = null; currentGenreId = null; currentGenreName = null; currentPage = 1; await fetchDataAndRender(1); hideAllPages(); document.getElementById('homePage').style.display = 'block'; }
+        else if (query.length === 0) await showHomePage();
+    });
+    document.getElementById('mobileMenuToggle').addEventListener('click', () => { document.getElementById('mobileSidebar').classList.add('open'); document.getElementById('overlay').classList.add('active'); });
+    document.getElementById('overlay').addEventListener('click', closeSidebar);
+    window.addEventListener('popstate', () => { if(window.location.search.includes('id')) { const params = new URLSearchParams(window.location.search); showWatchPage(params.get('id'), params.get('type')); } else showHomePage(); });
+
+    document.querySelector('.logo').addEventListener('click', (e) => { e.preventDefault(); window.history.pushState({}, '', '?'); showHomePage(); });
+
+    initNav();
+    updateNavBadges();
+    showHomePage();
+</script>
+</body>
+</html>
